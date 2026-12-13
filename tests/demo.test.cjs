@@ -186,6 +186,8 @@ test('demo workflows verify failed runs without making CI successful', () => {
     const coverageStep = reports.split('id: coverage')[1].split('id: verify')[0];
     assert.match(coverageStep, /run: \.\/bin\/run-coverage/);
     assert.doesNotMatch(coverageStep, /continue-on-error/);
+    assert.match(reports, /\.\/install\.sh .*\n\s+read -r theme runner platform installed_php/);
+    assert.doesNotMatch(reports, /fixtures\.cjs|demo-fixtures|SAMPLE_HTML_VALIDATION|n98-magerun2/);
     assert.match(reports, /if: .*steps\.coverage\.outcome == 'failure'/);
     assert.match(reports, /if: .*steps\.verify\.outcome == 'success'/);
     assert.match(reports, /\npermissions:\n  contents: read\n/);
