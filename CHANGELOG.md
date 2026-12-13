@@ -6,11 +6,16 @@ License: see LICENSE in the repository root.
 
 # Release notes
 
-## 1.11.0 - Unreleased
+## 1.11.1 - Unreleased
 
-- Run SampleTests v2 and generate coverage automatically with `./install.sh --demo`. Each test prepares its own data. ([#177](https://github.com/MageLens/MageLens/issues/177))
-- Update Cypress to 16.5.1 for Chromium interception, large responses and document initialization. Use the upstream frame initialization fix and retain all eleven runner regressions.
-- Update PHP code coverage to 14.6.1 to correct coverage of methods that return multiline heredoc or nowdoc strings.
+- Run `./install.sh --demo` to install SampleTests v2.1.0, run the tests and generate coverage in one command. Each test prepares its own data. Use `./bin/run-coverage` for subsequent runs. ([#175](https://github.com/MageLens/MageLens/pull/175))
+- Restore Playwright coverage in DDEV and Warden. Hide the viewer link when no viewer is configured and avoid a spurious command failure during normal DDEV runs. ([#182](https://github.com/MageLens/MageLens/pull/182))
+- Group the [demo reports](https://magelens.github.io/MageLens/) by theme and browser runner. The published showcase includes Luma with Cypress and Playwright. ([#181](https://github.com/MageLens/MageLens/pull/181))
+- Update Cypress to 16.5.1, HTML-validate to 11.27.0 and PHP code coverage to 14.6.1.
+
+## 1.11.0 - 2026-12-12
+
+- Update Cypress to 16.5.0 for Chromium interception and large-response fixes, browser console and reporter fixes, faster startup and lower memory use, retaining source fixes and all eleven runner regressions.
 - Update Playwright to 1.65.2.
 - Pin the MageLens PCOV extension and coverage tools to 2.1.4, which adds Linux NTS support for PHP 8.6.
 - Update Chrome for Testing to 158.0.8127.88 for the critical Variations input-validation security fix, with verified amd64 and arm64 archives.
@@ -18,7 +23,7 @@ License: see LICENSE in the repository root.
 - Restore local installs of Mage-OS 4.0.0 and Magento 2.4.9. The downloaded project allows advisories PKSA-b567-hr8h-6y87 and PKSA-f9j7-4qg7-xnh7 for `predis/predis` until the platforms accept predis 3.7.1 or later.
 - Allow new local Mage-OS and Magento installations to resolve `laminas/laminas-filter` 2.x while the pinned platforms require it. Composer still reports [GHSA-322h-373j-vqfm](https://github.com/laminas/laminas-filter/security/advisories/GHSA-322h-373j-vqfm) in audits.
 - Update MagentoTemplateCoverage to 2.1.5 to decode interrupted HTML attribute references consistently with parse5.
-- Update HTML-validate to 11.27.0, including the fix for catastrophic backtracking when auditing HTML with validation directives and corrected handling of SVG and MathML elements in HTML audits.
+- Update HTML-validate to 11.24.0, including the fix for catastrophic backtracking when auditing HTML with validation directives and corrected handling of SVG and MathML elements in HTML audits.
 - Add `./bin/run-coverage --include-machine-report`, which writes `coverage/report.sqlite`, a versioned SQLite database of every eligible PHP, JavaScript, template and XML unit with its observations, the test attempts that reached each unit when per-test attribution was collected, views for run, module and file totals and uncovered units, the formal `coverage/schema.sql`, and a coverage-database skill for coding agents. Existing exports are unchanged, and runs without the flag write no database. ([#68](https://github.com/MageLens/MageLens/issues/68))
 - Add `--measure` to `./bin/run-coverage --include-machine-report`, which records the duration and outcome of each run stage, the runner environment and the size of the collected data in `coverage/report.sqlite` while the run goes on, so failed and interrupted runs keep what was measured. Runs without the flag are unchanged. ([#96](https://github.com/MageLens/MageLens/issues/96))
 
