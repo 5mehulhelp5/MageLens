@@ -6,7 +6,14 @@ License: see LICENSE in the repository root.
 
 # Release notes
 
-## 1.11.0 - Unreleased
+## 1.11.1 - Unreleased
+
+- Run `./install.sh --demo` to install SampleTests v2.1.0, run the tests and generate coverage in one command. Each test prepares its own data. Use `./bin/run-coverage` for subsequent runs. ([#175](https://github.com/MageLens/MageLens/pull/175))
+- Restore Playwright coverage in DDEV and Warden. Hide the viewer link when no viewer is configured and avoid a spurious command failure during normal DDEV runs. ([#182](https://github.com/MageLens/MageLens/pull/182))
+- Group the [demo reports](https://magelens.github.io/MageLens/) by theme and browser runner. The published showcase includes Luma with Cypress and Playwright. ([#181](https://github.com/MageLens/MageLens/pull/181))
+- Update Cypress to 16.5.1, HTML-validate to 11.27.0 and PHP code coverage to 14.6.1.
+
+## 1.11.0 - 2026-12-12
 
 - Update Cypress to 16.5.0 for Chromium interception and large-response fixes, browser console and reporter fixes, faster startup and lower memory use, retaining source fixes and all eleven runner regressions.
 - Update Playwright to 1.65.2.

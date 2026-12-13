@@ -14,10 +14,33 @@ for (const [name, {source}] of reports) {
 }
 const cases = [...reports.keys()];
 fs.writeFileSync(path.join(output, 'publication.json'), JSON.stringify({commit, cases, matrixResult}, null, 2) + '\n');
-const links = cases.map(name => `<li><a href="${name}/index.html">${name} coverage report</a> · <a href="${name}/demo-result.json">test result</a></li>`);
+
+const runners = {cypress: 'Cypress', playwright: 'Playwright'};
+const links = [...reports].map(([name, {result}]) =>
+    `<a href="${name}/index.html">${runners[result.runner]}</a>`);
+
+// Every report ships the same stylesheet, even when only part of the matrix is available.
 fs.writeFileSync(path.join(output, 'index.html'), `<!doctype html>
-<html lang="en"><meta charset="utf-8"><title>MageLens demo reports</title>
-<h1>MageLens demo reports</h1>
-<p>Commit <code>${commit}</code></p>
-${matrixResult === 'failure' ? '<p>One or more demo jobs failed. Reports shown passed coverage validation.</p>\n' : ''}<ul>${links.join('\n')}</ul>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MageLens demo coverage reports</title>
+<link rel="stylesheet" href="${cases[0]}/report.css">
+<style>
+main { max-width: 48rem; margin-inline: auto; }
+nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; align-items: start; }
+a { display: flex; justify-content: space-between; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); }
+a::after { content: "→"; }
+a:hover, a:focus-visible { background: var(--coverage-breadcrumbs); }
+</style>
+</head>
+<body>
+<main>
+<h1>MageLens demo coverage reports</h1>
+${matrixResult === 'failure' ? '<p>One or more demo jobs failed. Reports shown passed coverage validation.</p>\n' : ''}<nav aria-label="Demo coverage reports for Mage-OS on Luma">
+${links.join('\n')}
+</nav>
+</main>
+</body>
 </html>\n`);
